@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>页面跳转中…</title>
+    <script>
+        // GitHub Pages 对未知路径（history 路由的深层链接）会返回本页：
+        // 先把真实路径暂存到 sessionStorage，再回到站点根目录；
+        // index.html 启动前会读取并恢复路径，交给 docsify 的 history 路由渲染。
+        try {
+            sessionStorage.setItem('spa-route', location.pathname + location.search + location.hash);
+        } catch (e) { }
+        location.replace('/');
+    </script>
+</head>
+
+<body></body>
+
+</html>

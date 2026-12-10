@@ -1,0 +1,149 @@
+// 背景音乐播放器（单按钮：播放 / 暂停）
+// 规则：
+//   1. 页面加载完成后再拉取列表并尝试自动播放（不拖慢首屏）
+//   2. 用户手动暂停后记住状态，下次访问保持暂停
+//   3. 曲目列表发生变化（换了新音乐）时忽略暂停状态，自动播放
+//   4. 状态跨路由保持（docsify 单页应用，audio 不会重建）
+(function () {
+    var STORAGE_KEY = 'bgm-paused';
+    var SIGNATURE_KEY = 'bgm-signature';
+    var LIST_URL = '/assets/mp3/playlist.json';
+    var BASE = '/assets/mp3/';
+
+    var tracks = [];
+    var index = 0;
+    var player = null;
+    var button = null;
+
+    var audio = new Audio();
+    // 只在真正需要播放时设置 src；设置后允许提前缓冲，点击播放能更快出声
+    audio.preload = 'auto';
+    audio.volume = 0.6;
+    audio.id = 'bgmAudio';
+    audio.setAttribute('aria-hidden', 'true');
+    audio.style.display = 'none';
+
+    function readFlag(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function writeFlag(key, value) {
+        try {
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch (e) { /* 隐私模式下忽略 */ }
+    }
+
+    function render() {
+        if (!player) return;
+        var playing = !audio.paused;
+        player.classList.toggle('is-playing', playing);
+        button.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
+        button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    function loadTrack(i) {
+        index = (i + tracks.length) % tracks.length;
+        audio.src = BASE + encodeURIComponent(tracks[index]);
+        render();
+    }
+
+    function play() {
+        if (!tracks.length) return;
+        if (!audio.src) loadTrack(index);
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') {
+            // 浏览器拦截自动播放时静默失败，按钮保持「播放」状态
+            p.catch(function () { render(); });
+        }
+    }
+
+    function toggle() {
+        if (!tracks.length) return;
+        if (audio.paused) {
+            writeFlag(STORAGE_KEY, null);
+            play();
+        } else {
+            audio.pause();
+            writeFlag(STORAGE_KEY, '1');
+        }
+    }
+
+    function buildUI() {
+        player = document.createElement('div');
+        player.className = 'bgm-player';
+        player.setAttribute('role', 'region');
+        player.setAttribute('aria-label', '背景音乐');
+
+        // 用 div 而不是原生 button：避免浏览器/扩展给 button 套默认底色（会变成白圆）
+        button = document.createElement('div');
+        button.className = 'bgm-player__btn';
+        button.setAttribute('role', 'button');
+        button.setAttribute('tabindex', '0');
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path class="bgm-icon-play" d="M9.2 5.4v13.2a1.1 1.1 0 0 0 1.68.94l10.1-6.6a1.1 1.1 0 0 0 0-1.88l-10.1-6.6A1.1 1.1 0 0 0 9.2 5.4z"></path>' +
+            '<path class="bgm-icon-pause" d="M7.4 5.2h3.2a1 1 0 0 1 1 1v11.6a1 1 0 0 1-1 1H7.4a1 1 0 0 1-1-1V6.2a1 1 0 0 1 1-1zm6 0h3.2a1 1 0 0 1 1 1v11.6a1 1 0 0 1-1 1h-3.2a1 1 0 0 1-1-1V6.2a1 1 0 0 1 1-1z"></path>' +
+            '</svg>';
+        button.addEventListener('click', toggle);
+        button.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+
+        player.appendChild(button);
+        document.body.appendChild(player);
+        document.body.appendChild(audio);
+
+        audio.addEventListener('play', render);
+        audio.addEventListener('pause', render);
+        audio.addEventListener('ended', function () {
+            loadTrack(index + 1);
+            play();
+        });
+
+        render();
+    }
+
+    function init() {
+        fetch(LIST_URL, { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (!data) return;
+                tracks = (data.tracks || []).filter(function (n) { return typeof n === 'string' && n; });
+
+                if (!tracks.length) {
+                    var stale = document.querySelector('.bgm-player');
+                    if (stale) stale.parentNode.removeChild(stale);
+                    return;
+                }
+
+                // 列表变化说明换了新音乐：清掉暂停偏好，重新自动播放
+                var signature = tracks.join('|');
+                var isNewMusic = readFlag(SIGNATURE_KEY) !== signature;
+                writeFlag(SIGNATURE_KEY, signature);
+                if (isNewMusic) writeFlag(STORAGE_KEY, null);
+
+                buildUI();
+
+                var pausedByUser = readFlag(STORAGE_KEY) === '1';
+                if (!pausedByUser) {
+                    loadTrack(0);
+                    play();
+                }
+            })
+            .catch(function () { /* 列表缺失或网络异常时静默 */ });
+    }
+
+    // 等页面加载完成（含图片、字体）后再初始化，避免影响首屏
+    function scheduleInit() {
+        setTimeout(init, 0);
+    }
+
+    if (document.readyState === 'complete') {
+        scheduleInit();
+    } else {
+        window.addEventListener('load', scheduleInit);
+    }
+})();

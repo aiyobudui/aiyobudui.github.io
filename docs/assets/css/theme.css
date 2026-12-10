@@ -7,9 +7,8 @@
  *      3px 右侧色条指示器。
  *   2. 在 Vue 主题基础上做少量「中文长文阅读」友好的微调：略放大 font-size /
  *      行高，并为 --font-family 补充 CJK 字体回退，保证中文显示一致。
- *   3. 保留并继续托管站点功能必需的组件样式（手机端底部导航 / 子菜单 /
- *      搜索遮罩 / 加载动画 / 锚点滚动偏移 / 正文 .game-nav 按钮）——
- *      这些组件样式绝不能删除，移动端体验依赖它们。
+ *   3. 保留并继续托管站点功能必需的组件样式（手机端底部导航 / 加载动画 /
+ *      锚点滚动偏移 / 首页链接卡片）——这些组件样式绝不能删除。
  */
 
 :root {
@@ -28,8 +27,8 @@
   --font-weight: 400;
 
   /* ---- 排版：对齐 ---- */
-  --font-size: 0.875rem;
-  /* 14px，正文/P 标签缩小 */
+  --font-size: 1rem;
+  /* 16px：html 根字号，1rem = 16px（原 14px，整体偏小已上调） */
   --line-height: 1.7;
   /* 与参考站 --base-line-height 一致 */
   --content-max-width: clamp(60ch, 80vw, 110ch);
@@ -139,9 +138,7 @@
  * 跟随文字颜色。以后新增任何图标都自动受控，无需再逐个加尺寸。
  * ========================================================= */
 .sidebar svg,
-.app-nav svg,
-.search svg,
-.results-panel svg {
+.app-nav svg {
   width: 1.25rem !important;
   height: 1.25rem !important;
   flex-shrink: 0 !important;
@@ -166,47 +163,18 @@
 .app-nav a:active,
 .app-nav a:focus,
 .app-nav a:visited,
-.search a,
-.search a:hover,
-.search a:active,
-.search a:focus,
-.search a:visited,
-.results-panel a,
-.results-panel a:hover,
-.results-panel a:active,
-.results-panel a:focus,
-.results-panel a:visited,
 .mobile-nav-item,
 .mobile-nav-item:hover,
 .mobile-nav-item:active,
 .mobile-nav-item:focus,
 .mobile-nav-item.active,
-.mobile-nav-item:visited,
-.mobile-nav-more-item,
-.mobile-nav-more-item:hover,
-.mobile-nav-more-item:active,
-.mobile-nav-more-item:focus,
-.mobile-nav-more-item:visited,
-.mobile-nav-submenu-item,
-.mobile-nav-submenu-item:hover,
-.mobile-nav-submenu-item:active,
-.mobile-nav-submenu-item:focus,
-.mobile-nav-submenu-item:visited,
-.mobile-search a,
-.mobile-search a:hover,
-.mobile-search a:active,
-.mobile-search a:focus,
-.mobile-search a:visited {
+.mobile-nav-item:visited {
   text-decoration: none !important;
 }
 
 .sidebar-nav a *,
 .app-nav a *,
-.search *,
-.results-panel *,
-.mobile-nav-item *,
-.mobile-nav-more-item *,
-.mobile-nav-submenu-item * {
+.mobile-nav-item * {
   text-decoration: none !important;
 }
 
@@ -214,9 +182,7 @@
 /* 侧边栏视觉完全由官方 core.min.css 提供：index.html 的 <body> 带
    sidebar-group-box / sidebar-chevron-left 等官方类。仅通过上方 :root 中的
    --sidebar-* 官方变量做字号/颜色/背景/间距的定制，不写任何自定义
-   .sidebar-nav 规则（避免覆盖官方 chevron / 分组 / 激活态）。
-   唯一例外：下方「搜索框动画」仅作用于搜索插件注入的 .sidebar .search input，
-   是独立插件元素，不影响上述官方侧边栏状态。 */
+   .sidebar-nav 规则（避免覆盖官方 chevron / 分组 / 激活态）。 */
 
 /* 侧边栏右侧柔和阴影，与浅蓝底/蓝主题协调（蓝色调） */
 .sidebar {
@@ -406,15 +372,15 @@
 
 /* =================== 正文超链接：下划线从中间向左右展开 + hover 变蓝 =================== */
 /* 用 ::after 伪元素做下划线，默认 scaleX(0) 居中收缩，hover 时 scaleX(1) 向左右展开；
-   排除 .game-nav-btn / .game-page-btn 等导航按钮，避免按钮底部出现多余的展开线。 */
-.markdown-section a:not(.game-nav-btn):not(.game-page-btn):not(.anchor):not(:is(h1, h2, h3, h4, h5, h6) a) {
+   排除锚点链接与首页链接卡片，避免底部出现多余的展开线。 */
+.markdown-section a:not(.anchor):not(.lp-item):not(:is(h1, h2, h3, h4, h5, h6) a) {
   position: relative;
   text-decoration: none;
   color: #60a5fa;
   transition: color 1s ease;
 }
 
-.markdown-section a:not(.game-nav-btn):not(.game-page-btn):not(.anchor):not(:is(h1, h2, h3, h4, h5, h6) a)::after {
+.markdown-section a:not(.anchor):not(.lp-item):not(:is(h1, h2, h3, h4, h5, h6) a)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -427,12 +393,12 @@
   transition: transform 1s ease;
 }
 
-.markdown-section a:not(.game-nav-btn):not(.game-page-btn):not(.anchor):not(:is(h1, h2, h3, h4, h5, h6) a):hover {
+.markdown-section a:not(.anchor):not(.lp-item):not(:is(h1, h2, h3, h4, h5, h6) a):hover {
   text-decoration: none;
   color: var(--theme-color);
 }
 
-.markdown-section a:not(.game-nav-btn):not(.game-page-btn):not(.anchor):not(:is(h1, h2, h3, h4, h5, h6) a):hover::after {
+.markdown-section a:not(.anchor):not(.lp-item):not(:is(h1, h2, h3, h4, h5, h6) a):hover::after {
   transform: scaleX(1);
 }
 
@@ -483,244 +449,6 @@ main>.content {
 }
 
 
-/* =================== 搜索框动画 =================== */
-/* 仅作用于搜索插件注入的输入框 .sidebar .search input（独立插件元素，
-   不触碰官方 .sidebar-nav / chevron / 分组 / 激活态）。
-   仓库原配 transition: var(--search-input-transition) 但该变量未赋值（不生效），
-   这里补具体过渡值并加焦点发光，让动画真正可见；同时沿用仓库的
-   --search-input-* 变量与 :focus 切换搜索图标背景的做法。 */
-.sidebar .search input {
-  min-width: 0;
-  min-height: 52px;
-  padding: 0.9em 1em;
-  padding-inline-end: 40px;
-  /* 给 clear-button 预留空间 */
-  background-image: var(--search-input-background-image);
-  background-position: var(--search-input-background-position);
-  background-repeat: var(--search-input-background-repeat);
-  background-size: var(--search-input-background-size);
-  background-color: #fff;
-  font-size: var(--search-input-font-size, 0.9375rem);
-  color: var(--search-input-color, var(--color-text));
-  border: 1px solid var(--sidebar-border-color, #e2e6ea);
-  border-radius: 8px;
-  /* 入场动画：加载时轻微淡入下滑（仅一次） */
-  animation: search-in 0.5s ease both,
-    /* 待机呼吸动画：未点击/未聚焦时持续可见的绿色光圈，明显但不刺眼 */
-    search-idle 2.8s ease-in-out 0.7s infinite;
-  /* 交互动画：边框色 + 阴影 + 变换 平滑过渡 */
-  transition: border-color var(--ui-transition), box-shadow var(--ui-transition), background-color var(--ui-transition), transform var(--ui-transition);
-}
-
-.sidebar .search input:focus {
-  /* 聚焦时停止待机呼吸，改用静态发光，避免动画干扰输入 */
-  animation: none;
-  /* 仓库同款：focus 切换搜索图标背景（变量由搜索插件提供，保持图标不丢） */
-  background-image: var(--search-input-background-image--focus, var(--search-input-background-image));
-  background-position: var(--search-input-background-position--focus, var(--search-input-background-position));
-  background-size: var(--search-input-background-size--focus, var(--search-input-background-size));
-  /* 焦点发光：蓝色柔和弥散光 + 轻微上浮（与待机呼吸统一蓝色调） */
-  border-color: rgba(59, 130, 246, 0.8);
-  box-shadow: 0 0 16px 3px rgba(59, 130, 246, 0.18);
-  /* 大 blur → 柔和光晕 */
-  transform: translateY(-1px);
-  outline: none;
-}
-
-.sidebar .search input::placeholder {
-  color: var(--search-input-placeholder-color, #9aa5b1);
-  transition: color var(--ui-transition);
-}
-
-.sidebar .search input:focus::placeholder {
-  color: rgba(59, 130, 246, 0.6);
-}
-
-/* 桌面端搜索改为「停止输入后延迟自动搜索」（见 site.js enhanceSearchDebounce），
-   不再有显式搜索按钮，输入框右侧仅需给官方 clear-button（X）留位（见上方 padding-inline-end: 40px）。 */
-
-/* 快捷键提示（/ ⌃K）：恢复 docsify 默认显示，提示用户聚焦搜索框的快捷键 */
-.sidebar .search .kbd-group {
-  display: inline-block;
-}
-
-@keyframes search-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 待机呼吸动画：未点击搜索框时，蓝色弥散光晕缓缓缩放 + 边框只轻微泛蓝，
-   用带 blur 的阴影代替硬光环，看起来更柔和、更高级 */
-@keyframes search-idle {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
-    border-color: var(--sidebar-border-color, #e2e6ea);
-  }
-
-  50% {
-    /* blur 大、透明度低 → 柔和弥散光，而非锐利光环 */
-    box-shadow: 0 0 18px 2px rgba(59, 130, 246, 0.18);
-    border-color: rgba(59, 130, 246, 0.25);
-  }
-}
-
-
-/* =================== 搜索结果面板样式覆盖 ===================
-   docsify 搜索插件默认把 "找到 X 个结果" 和摘要设成 var(--font-size-s)，
-   在中文站点上几乎看不清；且摘要里会原样显示网盘链接 URL，显得杂乱。 */
-.search .results-status {
-  font-size: 1.125rem !important;
-  /* 约 18px，原来约 9px / 15px */
-  color: var(--color-text) !important;
-  margin-bottom: 0.5em !important;
-}
-
-.search .matching-post {
-  padding: 0 0 0.9em 0.3em !important;
-}
-
-/* 搜索结果标题：取消单行截断，转行显示 */
-.search .matching-post .title.clamp-1 {
-  display: block !important;
-  -webkit-line-clamp: unset !important;
-  overflow: visible !important;
-  white-space: normal !important;
-  word-break: break-word !important;
-}
-
-/* 搜索结果标题：粗体蓝，hover/focus/current 变深蓝 */
-.search .matching-post a .title {
-  font-size: 0.9rem !important;
-  font-weight: 700 !important;
-  color: #3b82f6 !important;
-}
-
-.search .matching-post a:hover .title,
-.search .matching-post a:focus .title,
-.search .matching-post.current a .title {
-  color: #1d4ed8 !important;
-}
-
-/* 搜索结果面包屑（自定义注入 .result-category）：前加 📁 图标 */
-.search .matching-post a .result-category {
-  display: block !important;
-  font-size: 12px !important;
-  /* 比标题小、可读 */
-  font-weight: 400 !important;
-  color: #9ca3af !important;
-  letter-spacing: 0.02em !important;
-  margin: 0 0 0.3em 0 !important;
-}
-
-.search .matching-post a .result-category::before {
-  content: '📁';
-  display: inline-block;
-  margin-right: 0.35em;
-  font-size: 1em;
-  line-height: 1;
-}
-
-/* 鼠标移到结果项/面包屑上：面包屑保持浅灰不变蓝 */
-.search .matching-post:hover a .result-category,
-.search .matching-post:focus a .result-category,
-.search .matching-post a:hover .result-category,
-.search .matching-post.current a .result-category,
-.search .matching-post a .result-category:hover {
-  color: #9ca3af !important;
-}
-
-/* 搜索结果正文摘录（docsify 真实 DOM 是 <p class="content clamp-2">）：隐藏 */
-.search .matching-post .content,
-.search .matching-post p:not(.empty) {
-  display: none !important;
-}
-
-
-/* =================== 正文内的导航按钮（.game-nav 等） =================== */
-.markdown-section .game-nav {
-  display: flex;
-  gap: 0.9375rem;
-  margin: 1.5625rem 0;
-  flex-wrap: wrap;
-}
-
-.markdown-section .game-nav-btn {
-  padding: 0.625rem 1.25rem;
-  box-sizing: border-box;
-  background: #eff6ff;
-  color: #1d4ed8;
-  text-decoration: none;
-  border-radius: 8px;
-  border: 1px solid #bfdbfe;
-  font-weight: 700;
-  font-size: 0.875rem;
-  transition: background-color var(--ui-transition), border-color var(--ui-transition), color var(--ui-transition), box-shadow var(--ui-transition);
-  white-space: nowrap;
-}
-
-.markdown-section .game-nav-btn:hover {
-  background: #dbeafe;
-  border-color: #60a5fa;
-  color: #1e40af;
-}
-
-/* =================== 分页导航（电脑游戏「已有游戏」拆页：.game-page-nav） ===================
-   总览页 pc.md 与 12 个分页 pc-1…pc-12 顶部/底部的页码切换条。
-   注意：手机端 .game-nav 被隐藏（改用底部导航栏），但分页条必须保留——
-   它是手机端切换分页的唯一入口。 */
-.markdown-section .game-page-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.25rem 0;
-}
-
-.markdown-section .game-page-nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.25rem;
-  height: 2.125rem;
-  padding: 0 0.625rem;
-  box-sizing: border-box;
-  background: #f8fafc;
-  color: #1d4ed8;
-  border: 1px solid #dbeafe;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background-color var(--ui-transition), border-color var(--ui-transition), color var(--ui-transition), box-shadow var(--ui-transition);
-}
-
-.markdown-section .game-page-nav a:hover {
-  background: #dbeafe;
-  border-color: #60a5fa;
-  color: #1e40af;
-}
-
-.markdown-section .game-page-nav a.is-step {
-  padding: 0 0.875rem;
-}
-
-.markdown-section .game-page-nav a.is-active {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  color: #fff;
-}
-
 /* =================== 手机端底部导航栏（自定义，不可删除） =================== */
 .mobile-nav {
   display: none;
@@ -748,11 +476,6 @@ main>.content {
   height: 1.4rem !important;
   flex-shrink: 0 !important;
   fill: currentColor !important;
-}
-
-.mobile-nav-item.mobile-nav-search .mobile-nav-icon svg {
-  width: 1.6rem !important;
-  height: 1.6rem !important;
 }
 
 .mobile-nav-container {
@@ -785,15 +508,6 @@ main>.content {
   color: var(--theme-color);
 }
 
-.mobile-nav-item.mobile-nav-search {
-  color: var(--theme-color);
-  font-size: 13px;
-}
-
-.mobile-nav-item.mobile-nav-search .mobile-nav-icon {
-  font-size: 1.85rem;
-}
-
 .mobile-nav-icon {
   font-size: 1.375rem;
   margin-bottom: 0.125rem;
@@ -801,318 +515,6 @@ main>.content {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-/* 子菜单 / 更多菜单弹层 */
-.mobile-nav-submenu,
-.mobile-nav-more-popup {
-  display: none;
-  position: fixed;
-  bottom: 4.375rem;
-  background: #fff;
-  border-radius: 12px;
-  padding: 0.5rem 0;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
-  min-width: 9.375rem;
-  z-index: 10000;
-  border: 1px solid var(--border-color, #eee);
-}
-
-/* 更多菜单：右对齐，贴住底部「更多」按钮 */
-.mobile-nav-more-popup {
-  right: 0.625rem;
-  max-width: calc(100vw - 1.25rem);
-}
-
-.mobile-nav-submenu.show,
-.mobile-nav-more-popup.show {
-  display: block;
-  animation: fadeIn var(--ui-transition);
-}
-
-.mobile-nav-more-popup::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  right: 1.125rem;
-  /* 对齐「更多」按钮中心（原 1.5625rem 偏右） */
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid #fff;
-}
-
-.mobile-nav-more-item,
-.mobile-nav-submenu-item {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 0.625rem 0.9375rem 0.625rem calc(0.9375rem + 8px);
-  color: #333;
-  font-size: 1rem;
-  border-radius: 8px;
-  transition: all var(--ui-transition);
-}
-
-.mobile-nav-more-item:hover,
-.mobile-nav-submenu-item:hover,
-.mobile-nav-more-item:active,
-.mobile-nav-submenu-item:active,
-.mobile-nav-more-item:focus,
-.mobile-nav-submenu-item:focus {
-  background: #f5f5f5;
-  color: var(--theme-color);
-}
-
-/* 子菜单位置：以对应底部按钮中心为锚点水平居中，
-   并限制最大宽度防止在窄屏（≤360px）下超出视口左右边缘 */
-.mobile-nav-submenu {
-  max-width: calc(100vw - 1rem);
-}
-
-#submenu-games {
-  left: 21.4%;
-  margin-left: 0;
-  transform: translateX(-50%);
-}
-
-#submenu-movie {
-  left: 35.7%;
-  margin-left: 0;
-  transform: translateX(-50%);
-}
-
-#submenu-tv {
-  left: 64.3%;
-  margin-left: 0;
-  transform: translateX(-50%);
-}
-
-#submenu-animetv {
-  left: 78.6%;
-  margin-left: 0;
-  transform: translateX(-50%);
-}
-
-/* =================== 手机端搜索遮罩（自定义，不可删除） =================== */
-.mobile-search-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  background: rgba(0, 0, 0, 0.95);
-  z-index: 999999;
-  padding: 1.25rem;
-  padding-top: 5rem;
-  box-sizing: border-box;
-}
-
-.mobile-search-overlay.show {
-  display: block;
-  animation: fadeIn var(--ui-transition);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.mobile-search-container {
-  max-width: 37.5rem;
-  margin: 0 auto;
-  position: relative;
-}
-
-.mobile-search-box {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  background: #fff;
-  border-radius: 0.75rem;
-  padding: 0.3125rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.mobile-search-input {
-  flex: 1;
-  height: 44px;
-  padding: 0 0.9375rem;
-  line-height: 44px;
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  outline: none;
-  background: transparent;
-}
-
-.mobile-search-input::placeholder {
-  color: #999;
-}
-
-.mobile-search-btn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--theme-color);
-  color: #fff;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 700;
-  transition: filter var(--ui-transition);
-}
-
-.mobile-search-btn svg {
-  width: 1rem !important;
-  height: 1rem !important;
-}
-
-.mobile-search-btn:hover {
-  filter: brightness(0.92);
-}
-
-.mobile-search-close {
-  position: absolute;
-  top: -2.75rem;
-  right: 0;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 10001;
-}
-
-.mobile-search-close svg {
-  width: 1rem !important;
-  height: 1rem !important;
-}
-
-.mobile-search-results {
-  margin-top: clamp(0.75rem, 3vw, 1.25rem);
-  max-height: calc(100dvh - 12rem);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 0.75rem;
-  padding: 0;
-  display: none;
-}
-
-.mobile-search-results.has-content {
-  display: block;
-  padding: clamp(8px, 2.5vw, 12px);
-}
-
-.mobile-search-no-results,
-.mobile-search-loading {
-  padding: 1.875rem;
-  text-align: center;
-  color: #666;
-  font-size: 0.875rem;
-}
-
-/* 手机搜索结果：直接搬运官方 .matching-post，镜像官方外观（官方样式 scoped 在 .search，clone 后需重定义） */
-.mobile-search-results-list .matching-post {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.mobile-search-results-list .matching-post:last-child {
-  border-bottom: none;
-}
-
-.mobile-search-results-list .matching-post a {
-  display: block;
-  padding: clamp(10px, 3vw, 14px) clamp(12px, 4vw, 18px);
-  color: #333;
-  text-decoration: none;
-  border-radius: 0.5rem;
-  transition: background var(--ui-transition);
-}
-
-.mobile-search-results-list .matching-post a:hover,
-.mobile-search-results-list .matching-post a:active,
-.mobile-search-results-list .matching-post a:focus {
-  background: #f5f5f5;
-}
-
-/* 手机搜索结果与 PC 端保持一致：标题可换行，不截断省略 */
-.mobile-search-results-list .matching-post .title,
-.mobile-search-results-list .matching-post .title.clamp-1 {
-  display: block !important;
-  font-weight: 600;
-  font-size: clamp(0.8125rem, 3.8vw, 0.9375rem);
-  line-height: 1.4;
-  margin: 0;
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: clip !important;
-  -webkit-line-clamp: unset !important;
-  word-break: break-word !important;
-}
-
-/* 手机搜索结果与 PC 端保持一致：不显示正文摘要 */
-.mobile-search-results-list .matching-post .content,
-.mobile-search-results-list .matching-post p.content,
-.mobile-search-results-list .matching-post p:not(.title):not(.result-category) {
-  display: none !important;
-}
-
-.mobile-search-results-list .matching-post .result-category {
-  display: block;
-  font-size: clamp(0.6875rem, 2.8vw, 0.75rem);
-  color: #9ca3af !important;
-  margin-bottom: 2px;
-}
-
-/* 与 PC 端一致：分类前加 📁 图标 */
-.mobile-search-results-list .matching-post .result-category::before {
-  content: '\1F4C1';
-  display: inline-block;
-  margin-right: 0.35em;
-  font-size: 1em;
-  line-height: 1;
-}
-
-.mobile-search-results-list .matching-post a:hover .result-category,
-.mobile-search-results-list .matching-post a:focus .result-category {
-  color: #9ca3af !important;
-}
-
-.icon-spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 搜索遮罩显示时隐藏正文内「本页目录」（避免与搜索结果重叠）。
-   旧 docsify-plugin-toc 的 .page-toc / nav.toc-nav / .toc / aside.toc 选择器已随插件移除而删除。 */
-body.search-active div[class*="toc"],
-body.search-active nav[class*="toc"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
 }
 
 /* =================== 手机端响应式 =================== */
@@ -1132,8 +534,8 @@ body.search-active nav[class*="toc"] {
     overflow-x: hidden; /* 防止任何子项溢出导致整页横向滚动 */
   }
 
-  /* 手机端底部导航有 7 个按钮，较挤；收紧图标/字号/内边距，
-     避免标签在窄屏(≤390px)下溢出、挤到相邻按钮 */
+  /* 手机端底部导航按钮在窄屏(≤390px)下收紧图标/字号/内边距，
+     避免标签溢出、挤到相邻按钮 */
   .mobile-nav-container {
     padding: 0 0.25rem;
   }
@@ -1147,11 +549,6 @@ body.search-active nav[class*="toc"] {
   .mobile-nav svg {
     width: 1.25rem !important;
     height: 1.25rem !important;
-  }
-
-  .mobile-nav-item.mobile-nav-search .mobile-nav-icon svg {
-    width: 1.4rem !important;
-    height: 1.4rem !important;
   }
 
   .mobile-nav-icon {
@@ -1204,40 +601,7 @@ body.search-active nav[class*="toc"] {
   }
 
   /* 手机端单独设字号；间距对齐 PC 端 h4（含 h4+h4 margin-top:0），避免小于正文 p(14px) 且层级一致 */
-
-  /* 隐藏正文内的自定义导航菜单（改用底部导航栏） */
-  .game-nav {
-    display: none !important;
-  }
 }
-
-@media (max-width: 480px) {
-  .markdown-section .game-nav {
-    gap: 0.5rem;
-  }
-
-  .markdown-section .game-nav-btn {
-    padding: 0.5rem 0.625rem;
-  }
-
-  /* 分页导航：窄屏收紧间距，但按钮保持 36px 触控高度（手机端主要靠它翻页），勿隐藏 */
-  .markdown-section .game-page-nav {
-    gap: 0.375rem;
-    margin: 1rem 0;
-  }
-
-  .markdown-section .game-page-nav a {
-    min-width: 2.25rem;
-    height: 2.25rem;
-    padding: 0 0.5rem;
-    font-size: 0.8125rem;
-  }
-
-  .markdown-section .game-page-nav a.is-step {
-    padding: 0 0.625rem;
-  }
-}
-
 
 /* ============================================================
    自定义 chevron（替代官方脆弱的背景渐变方案）
@@ -1318,25 +682,17 @@ body.search-active nav[class*="toc"] {
 :root {
   --_sidebar-inset: 28px;
   --_sidebar-list-inset: 1em;
-  --sidebar-search-menu-gap: 2.2em;
-  /* 搜索框到菜单栏的间距（用户目标值） */
   --sidebar-menu-padding-left: 0.7em;
   /* 菜单栏左边距（在官方 inset 基础上再内缩） */
 }
 
 /* 菜单栏（导航列表 .sidebar-nav > ul）左边距加大；
-   只作用于菜单列表，不影响标题栏 / 搜索框的边距。 */
+   只作用于菜单列表，不影响标题栏的边距。 */
 .sidebar-nav>ul {
   padding-left: var(--sidebar-menu-padding-left);
 }
 
-/* 搜索框到菜单栏的间距：直接给搜索框加 margin-bottom，
-   稳定命中（不依赖菜单列表 ul 选择器是否命中官方 DOM）。 */
-.sidebar .search {
-  margin-bottom: var(--sidebar-search-menu-gap);
-}
-
-/* 父级链接（带子菜单的 🎮游戏 / 🎬电影 等）：与子级区分字号。
+/* 父级链接（带子菜单的分组）：与子级区分字号。
    用 :has() 选中「li 下直接包含 ul」的父级 a，
    不依赖 app-sub-sidebar 类名，兼容 docsify v5 不同渲染路径。 */
 .sidebar-nav li:has(> ul)>a,
@@ -1363,212 +719,6 @@ body.search-active nav[class*="toc"] {
   font-weight: 400;
   color: var(--sidebar-link-color-active);
   /* 蓝色（与选中态一致） */
-}
-
-/* ============================================================
-   Waline 留言板样式覆盖
-   ------------------------------------------------------------
-   Waline 从 CDN 异步加载，官方样式在某些尺寸/字号上与站点
-   视觉不统一，这里用 !important 兜底覆盖。
-   ============================================================ */
-
-/* 0. 主题色统一（官方推荐：覆盖 --waline-* 变量，一处改全站生效）
-      绿 → 站点蓝，避免到处写硬编码色值 */
-:root {
-  --waline-theme-color: #3b82f6;
-  /* 主色：提交按钮/链接/激活 */
-  --waline-active-color: #1d4ed8;
-  --waline-border-color: #ddd;
-  /* 边框色（仅无边框项才需另覆盖） */
-  --waline-color: #444;
-}
-
-/* 1. 缩小底部工具栏按钮（表情 / 预览），避免占位过大（去边框/背景见第 7 组统一规则） */
-.wl-actions .wl-action,
-.wl-actions .wl-action:hover,
-.wl-actions .wl-action:active,
-.wl-actions .wl-action:focus {
-  width: 1.75rem !important;
-  height: 1.75rem !important;
-  padding: 0.25rem !important;
-  border-radius: 0.375rem !important;
-}
-
-.wl-actions .wl-action svg {
-  width: 1.25rem !important;
-  height: 1.25rem !important;
-}
-
-/* 2. 隐藏图片上传按钮（黄色/图片图标）—— 站点已关闭 imageUploader，
-      但 Waline 实际用 label.wl-action（无 .wl-image 类）渲染该按钮，
-      直接隐藏工具栏第一个 action 最稳妥，同时保留类名兜底 */
-.wl-actions .wl-action:first-child,
-.wl-actions label.wl-action,
-.wl-action[for="wl-image-upload"],
-.wl-actions .wl-image,
-.wl-action.wl-image {
-  display: none !important;
-}
-
-/* 3. 增大昵称 / 邮箱输入框字号，避免填写后文字过小 */
-.wl-header .wl-header-item .wl-input {
-  font-size: 0.9375rem !important;
-  padding: 0.5rem 0.625rem !important;
-}
-
-.wl-header .wl-header-item label {
-  font-size: 0.875rem !important;
-}
-
-/* 4. 提交按钮也同步略小一号，避免与输入区比例失调 */
-.wl-form .wl-btn {
-  font-size: 0.875rem !important;
-  padding: 0.375rem 0.875rem !important;
-}
-
-/* 5. 统一留言板背景与主题色，去掉零散浅灰背景 */
-/* 面板 / 编辑器聚焦 / 昵称·邮箱·IP 等元信息标签：去掉默认浅灰背景，
-   与站点卡片（白底）保持一致，不再出现突兀的灰色块 */
-.wl-panel {
-  background: transparent !important;
-}
-
-.wl-editor:focus {
-  background-color: #f8fafc !important;
-  /* 聚焦仅极淡蓝灰，便于辨识输入区 */
-}
-
-/* 浏览器 / 系统 / 地址 标签：去掉默认灰底、padding，统一字号颜色 */
-.wl-card .wl-meta>span {
-  background: transparent !important;
-  color: #6b7280 !important;
-  font-size: 0.875rem !important;
-  padding: 0 !important;
-  /* 去掉默认 2px 上下 padding */
-}
-
-/* 主题色已由顶部 :root 的 --waline-theme-color / --waline-active-color 变量统一控制，
-   提交按钮与激活态自动变蓝，无需在此硬编码覆盖。 */
-
-/* 表情 / 动图 选择弹窗内部元素去描边去背景（与留言板按钮同款无边框风格）
-   覆盖：表情 hover 灰底、预览框、激活分类标签、标签分隔线、动图输入框与缩略图
-   （弹窗容器本身保留背景、只用阴影浮起，见下方 .wl-emoji-popup / .wl-gif-popup） */
-.wl-emoji-popup button:hover,
-.wl-emoji-popup .wl-emoji-preview,
-.wl-emoji-popup .wl-tab.active,
-.wl-emoji-popup .wl-tabs::before,
-.wl-gif-popup input,
-.wl-gif-popup img,
-.wl-gif-popup img:hover {
-  background: transparent !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* 表情 / 动图 弹窗容器：需要背景、不要边框，用阴影替代边框做浮起效果 */
-.wl-emoji-popup,
-.wl-emoji-popup:hover,
-.wl-gif-popup,
-.wl-gif-popup:hover {
-  background: #ffffff !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.12) !important;
-  border-radius: 0.5rem !important;
-}
-
-/* 6. 评论元信息（浏览器 / 系统版本）横向排列
-   版本信息保持在昵称/时间下方独立一行，但内部横向排列，
-   避免 Baidu13.74 / Android 15 上下堆叠 */
-.wl-card .wl-meta {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 0.25rem 0.6rem !important;
-}
-
-/* 昵称：深蓝 + 粗体 + 加大 */
-.wl-card .wl-head .wl-nick,
-.wl-card .wl-head .wl-nick:hover,
-.wl-card .wl-head .wl-nick:visited {
-  color: #1d4ed8 !important;
-  font-weight: 700 !important;
-  font-size: 1.1rem !important;
-  /* 加大（默认约 0.875rem） */
-}
-
-/* 头部行高也收一点，减少昵称/时间与版本行之间的空白 */
-.wl-card .wl-head {
-  line-height: 1.2 !important;
-  margin-bottom: -0.5rem !important;
-}
-
-.wl-card .wl-meta>* {
-  display: inline-flex !important;
-  align-items: center !important;
-}
-
-/* 7. 统一：所有非主按钮（工具栏表情/预览、评论操作、关闭、回复框取消/登录）
-       去背景、去描边、去浏览器默认 focus 轮廓，并覆盖全部交互态。
-       主按钮 .wl-btn.primary（提交）保留蓝色，不在此列。
-       注：.wl-operation button（更多...）不在此规则，保留 Waline 默认边框/背景，避免看不见。 */
-.wl-actions .wl-action,
-.wl-actions .wl-action:hover,
-.wl-actions .wl-action:active,
-.wl-actions .wl-action:focus,
-.wl-actions .wl-action:focus-visible,
-.wl-comment-actions button,
-.wl-comment-actions a,
-.wl-comment-actions button:hover,
-.wl-comment-actions a:hover,
-.wl-comment-actions button:active,
-.wl-comment-actions a:active,
-.wl-comment-actions button:focus,
-.wl-comment-actions a:focus,
-.wl-comment-actions button:focus-visible,
-.wl-comment-actions a:focus-visible,
-.wl-close,
-.wl-close:hover,
-.wl-close:active,
-.wl-close:focus,
-.wl-close:focus-visible,
-.wl-info .wl-btn:not(.primary),
-.wl-info .wl-btn:not(.primary):hover,
-.wl-info .wl-btn:not(.primary):active,
-.wl-info .wl-btn:not(.primary):focus,
-.wl-info .wl-btn:not(.primary):focus-visible {
-  background: transparent !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* 取消回复的 X 按钮加大，避免太小难点击 */
-.wl-close {
-  width: 2.5rem !important;
-  height: 2.5rem !important;
-  font-size: 1.5rem !important;
-  line-height: 1 !important;
-}
-
-/* 「取消回复」文字按钮加大，便于点击 */
-.wl-info .wl-btn:not(.primary) {
-  font-size: 1rem !important;
-  padding: 0.5rem 1rem !important;
-  min-height: 2.25rem !important;
-}
-
-/* 「更多...」加载按钮：不要灰色边框，但要浅蓝背景（站点浅蓝）让按钮清晰可点 */
-.wl-operation button {
-  border: none !important;
-  background: #dbeafe !important;
-  color: var(--theme-color) !important;
-  font-weight: 600 !important;
-  border-radius: 0.375rem !important;
-  padding: 0.5rem 1rem !important;
-  box-shadow: none !important;
-  outline: none !important;
 }
 
 /* ============================================================
@@ -1734,9 +884,8 @@ body.search-active nav[class*="toc"] {
    ============================================================ */
 @media (min-width: 1600px) {
 
-  /* 所有宽屏页都给正文卡片右侧让出空间（即使本页无目录也留位），
-     保证切换页面时正文位置恒定、不跳动 */
-  .markdown-section {
+  /* 仅当本页确实生成了右侧目录时才让出空间；无目录的页面保持正文水平居中 */
+  .markdown-section:has(.in-content-toc) {
     margin-right: 15rem !important;
   }
 
@@ -1784,6 +933,9 @@ body.search-active nav[class*="toc"] {
 
   .markdown-section {
     max-width: 1100px !important;
+  }
+
+  .markdown-section:has(.in-content-toc) {
     margin-right: 16rem !important;
   }
 
@@ -1794,161 +946,257 @@ body.search-active nav[class*="toc"] {
 }
 
 /* ============================================================
-   PC 端网盘链接转二维码（点击展开）
-   - 仅 PC 端（JS 判定 + 此处媒体查询双保险）显示
-   - 每个夸克/迅雷/百度/阿里链接默认隐藏，只显示「XX二维码」按钮，点击展开二维码
+   首页防失联页（聚合链接页）：整页视频背景 + 毛玻璃卡片
    ============================================================ */
-.netdisk-qr {
-  display: inline-block;
-  vertical-align: middle;
-  margin: 0.35em 1em 0.7em 0;
-  line-height: 1.4;
-  position: relative;
+
+/* 全屏背景视频：默认隐藏，仅在首页 body.has-video-bg 时显示 */
+.page-bg-video,
+.page-bg-mask {
+  display: none;
 }
 
-/* 把只包含二维码按钮的段落改成 inline-block，让连续多个网盘链接横向排列 */
-.markdown-section p:has(> .netdisk-qr) {
-  display: inline-block;
-  vertical-align: middle;
+body.has-video-bg .page-bg-video {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* 视频上方的暗色遮罩：压住画面亮度，保证白色标题可读 */
+body.has-video-bg .page-bg-mask {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 12, 24, 0.42) 0%, rgba(6, 12, 24, 0.28) 45%, rgba(6, 12, 24, 0.52) 100%);
+}
+
+/* 首页内容卡片透明，让视频铺满整页（body 底色也必须透明，否则会盖住负 z-index 的视频） */
+body.has-video-bg {
+  background: transparent !important;
+}
+
+body.has-video-bg .markdown-section {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.has-video-bg footer {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* 首页（防失联链接页）：必须用 Markdown 结构，搜索索引才能收录。
+   这里用 CSS 把 Markdown 还原成原来的卡片外观（半透明毛玻璃、两行、悬停）。 */
+body.has-video-bg .markdown-section>h1,
+body.has-video-bg .markdown-section>blockquote,
+body.has-video-bg .markdown-section>h2,
+body.has-video-bg .markdown-section>ul {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 主标题 */
+body.has-video-bg .markdown-section>h1 {
+  margin: 1rem auto 0.65rem;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: #fff;
+  border: none;
+  padding: 0;
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.55), 0 1px 2px rgba(2, 6, 23, 0.45);
+}
+
+/* 首页不需要正文标题的紫色装饰条 */
+body.has-video-bg .markdown-section>h1::after {
+  display: none;
+}
+
+/* 副标题（Markdown 引用块） */
+body.has-video-bg .markdown-section>blockquote {
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: center;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(2, 6, 23, 0.55);
+}
+
+body.has-video-bg .markdown-section>blockquote p {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* 分组标题（覆盖正文 H2 的浅蓝渐变底栏） */
+body.has-video-bg .markdown-section>h2 {
+  margin: 2rem auto 0.7rem;
+  padding: 0 0 0 0.3rem;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #93c5fd;
+  text-shadow: 0 1px 8px rgba(2, 6, 23, 0.6);
+}
+
+/* 每组一个毛玻璃卡片容器（深色玻璃，白色文字，背景视频可透出） */
+body.has-video-bg .markdown-section>ul {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.26);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.35);
+}
+
+body.has-video-bg .markdown-section>ul>li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 4.1rem;
+  margin: 0;
+  padding: 1rem 3rem 1rem 1.25rem;
+  transition: background var(--ui-transition), box-shadow var(--ui-transition);
+}
+
+body.has-video-bg .markdown-section>ul>li+li {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.has-video-bg .markdown-section>ul>li>p {
   margin: 0;
 }
 
-.markdown-section .netdisk-qr__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font: inherit;
-  font-size: 0.82rem;
+/* 第一行：卡片标题 */
+body.has-video-bg .markdown-section>ul>li>p:first-child a {
+  position: static;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #3b82f6;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  border-radius: 6px;
-  padding: 0.3em 0.7em;
-  cursor: pointer;
-  outline: none;
-  /* 按钮下方柔和阴影，提升层次感 */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.45;
+  color: #f8fafc;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.6);
 }
 
-/* 四种网盘类型使用不同主题色（文字/图标/边框/底色跟随类型） */
-.markdown-section .netdisk-qr__btn--quark {
-  color: #ea580c;
-  background: rgba(234, 88, 12, 0.12);
-  border-color: rgba(234, 88, 12, 0.4);
-}
-.markdown-section .netdisk-qr__btn--xunlei {
-  color: #0ea5e9;
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(14, 165, 233, 0.4);
-}
-.markdown-section .netdisk-qr__btn--baidu {
-  color: #4f46e5;
-  background: rgba(79, 70, 229, 0.12);
-  border-color: rgba(79, 70, 229, 0.4);
-}
-.markdown-section .netdisk-qr__btn--aliyun {
-  color: #e11d48;
-  background: rgba(225, 29, 72, 0.12);
-  border-color: rgba(225, 29, 72, 0.4);
-}
-
-.markdown-section .netdisk-qr__btn:hover,
-.markdown-section .netdisk-qr__btn:focus,
-.markdown-section .netdisk-qr__btn:focus-visible,
-.markdown-section .netdisk-qr__btn:active {
-  background: rgba(59, 130, 246, 0.22);
-  border-color: rgba(59, 130, 246, 0.55);
-  outline: none;
-  /* 保持我们的阴影（覆盖 docsify core 的 focus 光环），并加深以反馈 hover */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
-}
-
-/* 各类型 hover 时背景/边框加深为对应色相 */
-.markdown-section .netdisk-qr__btn--quark:hover,
-.markdown-section .netdisk-qr__btn--quark:focus {
-  background: rgba(234, 88, 12, 0.22);
-  border-color: rgba(234, 88, 12, 0.55);
-}
-.markdown-section .netdisk-qr__btn--xunlei:hover,
-.markdown-section .netdisk-qr__btn--xunlei:focus {
-  background: rgba(14, 165, 233, 0.22);
-  border-color: rgba(14, 165, 233, 0.55);
-}
-.markdown-section .netdisk-qr__btn--baidu:hover,
-.markdown-section .netdisk-qr__btn--baidu:focus {
-  background: rgba(79, 70, 229, 0.22);
-  border-color: rgba(79, 70, 229, 0.55);
-}
-.markdown-section .netdisk-qr__btn--aliyun:hover,
-.markdown-section .netdisk-qr__btn--aliyun:focus {
-  background: rgba(225, 29, 72, 0.22);
-  border-color: rgba(225, 29, 72, 0.55);
-}
-
-.netdisk-qr__btn::before {
+/* 整行可点击：链接伪元素铺满 li，同时覆盖正文链接的下划线动画 */
+body.has-video-bg .markdown-section>ul>li>p:first-child a::after,
+body.has-video-bg .markdown-section>ul>li>p:first-child a:hover::after {
   content: '';
-  width: 0.9em;
-  height: 0.9em;
-  background: currentColor;
-  /* 简易二维码图标（方块网格），避免引入额外资源 */
-  background-image:
-    linear-gradient(45deg, transparent 45%, currentColor 45%, currentColor 55%, transparent 55%),
-    conic-gradient(from 0deg, currentColor 25%, transparent 0 75%, currentColor 0);
-  -webkit-mask: none;
-  opacity: 0.85;
-  border-radius: 2px;
-}
-
-/* 二维码上方提示文案 */
-.netdisk-qr__hint {
-  font-size: 0.75rem;
-  color: #6b7280;
-  text-align: center;
-  white-space: nowrap;
-  margin-bottom: 0.45em;
-  line-height: 1.3;
-}
-
-.netdisk-qr__box {
   position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 0.5em;
-  display: none;
-  width: max-content;
-  z-index: 10;
-  /* 弹出块白色底 + 边框 + 阴影，保证 hint 与二维码清晰可见 */
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 0.6em;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: none;
+  background: none;
+  transform: none;
 }
 
-.netdisk-qr.is-open .netdisk-qr__box {
-  display: block;
+/* 第二行：域名 / 群号等说明 */
+body.has-video-bg .markdown-section>ul>li>p+p {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #a3b2c6;
+  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.6);
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
-/* qrcodejs 渲染出的 canvas / img 统一尺寸与圆角，并水平居中 */
-.netdisk-qr__box img,
-.netdisk-qr__box canvas {
-  display: block;
-  margin: 0 auto;
-  width: 160px !important;
-  height: 160px !important;
-  border: 1px solid var(--border-color, #e6e6e6);
-  border-radius: 8px;
-  background: #fff;
-  padding: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+/* 右侧箭头：明确「可点击」 */
+body.has-video-bg .markdown-section>ul>li::after {
+  content: '';
+  position: absolute;
+  right: 1.35rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2px solid rgba(255, 255, 255, 0.5);
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) rotate(45deg);
+  transition: border-color var(--ui-transition), transform var(--ui-transition);
+  pointer-events: none;
 }
 
-/* 手机端显示网盘按钮（点击直接跳转），但坚决不显示二维码弹层（PC 端功能，双保险） */
+/* 第一张卡片（主站）高亮 */
+body.has-video-bg .markdown-section>ul:first-of-type>li:first-child {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.38) 0%, rgba(59, 130, 246, 0.1) 70%);
+}
+
+body.has-video-bg .markdown-section>ul:first-of-type>li:first-child>p:first-child a {
+  color: #bfdbfe;
+}
+
+body.has-video-bg .markdown-section>ul>li:hover,
+body.has-video-bg .markdown-section>ul>li:focus-within {
+  background: rgba(59, 130, 246, 0.32);
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+body.has-video-bg .markdown-section>ul>li:hover>p:first-child a,
+body.has-video-bg .markdown-section>ul>li:focus-within>p:first-child a {
+  color: #ffffff;
+}
+
+body.has-video-bg .markdown-section>ul>li:hover>p+p {
+  color: #cbd5e1;
+}
+
+body.has-video-bg .markdown-section>ul>li:hover::after {
+  border-color: #bfdbfe;
+  transform: translateY(-50%) translateX(4px) rotate(45deg);
+}
+
+/* 手机端：卡片撑满内容区、加大触控高度，字号再提一档 */
 @media (max-width: 767px) {
-  .netdisk-qr__box {
-    display: none !important;
+  body.has-video-bg .markdown-section>h1,
+  body.has-video-bg .markdown-section>blockquote,
+  body.has-video-bg .markdown-section>h2,
+  body.has-video-bg .markdown-section>ul {
+    max-width: 100%;
+  }
+
+  /* 底部导航约 73px 高，正文底部留足空间，避免遮住最后一张卡片 */
+  body.has-video-bg {
+    padding-bottom: 5.5rem;
+  }
+
+  body.has-video-bg .markdown-section>h1 {
+    margin: 0.5rem auto 0.65rem;
+    font-size: 1.85rem;
+  }
+
+  body.has-video-bg .markdown-section>blockquote {
+    font-size: 0.95rem;
+  }
+
+  body.has-video-bg .markdown-section>ul>li {
+    min-height: 4.4rem;
+    padding: 1.1rem 2.9rem 1.1rem 1.15rem;
+  }
+
+  body.has-video-bg .markdown-section>ul>li>p:first-child a {
+    font-size: 1.1rem;
+  }
+
+  body.has-video-bg .markdown-section>ul>li>p+p {
+    font-size: 1rem;
   }
 }
 
@@ -1959,6 +1207,7 @@ body.search-active nav[class*="toc"] {
    - 正文卡片加宽，避免两侧留白过大
    - 右侧 TOC 固定面板同步加大、右移，与更宽正文平衡
    ============================================================ */
+
 @media (min-width: 2560px) {
   html {
     font-size: 112.5%; /* 18px */
@@ -1966,11 +1215,112 @@ body.search-active nav[class*="toc"] {
 
   .markdown-section {
     max-width: 1500px !important;
+  }
+
+  .markdown-section:has(.in-content-toc) {
     margin-right: 17rem !important; /* 给右侧 TOC 让位略增（原 15rem） */
   }
 
   .in-content-toc {
     right: 8rem;
     width: 15rem;
+  }
+}
+
+/* ============================================================
+   左侧栏默认折叠（防刷新闪烁）
+   ------------------------------------------------------------
+   docsify 初始化时会先给 .sidebar 加 .show，脚本随后才移除，
+   导致刷新瞬间先看到侧边栏再收起。这里在 CSS 层兜底：
+   只有用户手动开合过（body.sidebar-user-opened）才允许侧边栏出现，
+   首屏渲染起就是折叠状态，不依赖 JS 执行时序。
+   ============================================================ */
+body:not(.sidebar-user-opened) .sidebar {
+  visibility: hidden !important;
+  translate: calc(0px - var(--sidebar-width)) !important;
+}
+
+body:not(.sidebar-user-opened) main > .content {
+  left: 0 !important;
+}
+
+body:not(.sidebar-user-opened) .sidebar-toggle {
+  translate: 0 !important;
+}
+
+/* ============================================================
+   背景音乐播放器（assets/js/player.js）
+   ============================================================ */
+.bgm-player {
+  position: fixed;
+  top: 2.4rem;
+  /* 对齐首页内容列（36rem 居中）的左边缘，与标题同一水平线 */
+  left: max(0.75rem, calc(50% - 18rem));
+  z-index: 10000;
+}
+
+.bgm-player__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.35) !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+  color: #fff !important;
+  cursor: pointer;
+  line-height: 0;
+  transition: box-shadow var(--ui-transition);
+}
+
+/* 播放时旋转，暂停时立即归位 */
+.bgm-player.is-playing .bgm-player__btn {
+  animation: bgm-spin 8s linear infinite;
+}
+
+@keyframes bgm-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bgm-player__btn:hover {
+  background: rgba(15, 23, 42, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
+}
+
+.bgm-player__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.bgm-player__btn svg {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 2px rgba(2, 6, 23, 0.45));
+}
+
+.bgm-player .bgm-icon-pause {
+  display: none;
+}
+
+.bgm-player.is-playing .bgm-icon-play {
+  display: none;
+}
+
+.bgm-player.is-playing .bgm-icon-pause {
+  display: block;
+}
+
+/* 手机端：内容列撑满，按钮贴内容区左上角 */
+@media (max-width: 767px) {
+  .bgm-player {
+    top: 2.2rem;
+    left: 0.9rem;
   }
 }

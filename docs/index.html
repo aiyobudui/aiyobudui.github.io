@@ -9,6 +9,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="referrer" content="no-referrer-when-downgrade">
 
+    <!-- history 路由：静态资源固定相对站点根解析 -->
+    <base href="/">
+    <script>
+        // 静态托管（GitHub Pages）兜底：docs/404.html 会把深层路径暂存到 sessionStorage 并跳回根目录，
+        // 这里在 docsify 启动前恢复原路径，保证直接访问/刷新子页面时路由不丢失。
+        try {
+            var spaRoute = sessionStorage.getItem('spa-route');
+            if (spaRoute) {
+                sessionStorage.removeItem('spa-route');
+                if (spaRoute !== location.pathname + location.search) {
+                    history.replaceState(null, '', spaRoute);
+                }
+            }
+        } catch (e) { }
+    </script>
+
     <title>对酒当歌分享 - 海量免费资源分享</title>
 
     <!-- 资源已全部自托管到 ./assets/vendor/，无外部 CDN 依赖 -->
@@ -24,7 +40,7 @@
     </noscript>
 
     <!-- 主题样式（基于 docsify v5 官方核心主题 core.min.css 的轻量覆盖层，Vue 主题风） -->
-    <link rel="stylesheet" href="./assets/css/theme.css" />
+    <link rel="stylesheet" href="./assets/css/theme.css?v=20261210i" />
 
 
     <!-- docsify 核心 JS 预加载（自托管） -->
@@ -42,42 +58,6 @@
             <path fill="currentColor"
                 d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z" />
         </symbol>
-        <symbol id="icon-gamepad" viewBox="0 0 640 512">
-            <path fill="currentColor"
-                d="M192 64C86 64 0 150 0 256S86 448 192 448H448c106 0 192-86 192-192s-86-192-192-192H192zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24h48v-48c0-13.3 10.7-24 24-24s24 10.7 24 24v48h48c13.3 0 24 10.7 24 24s-10.7 24-24 24H288v48c0 13.3-10.7 24-24 24s-24-10.7-24-24V224H192c-13.3 0-24-10.7-24-24z" />
-        </symbol>
-        <symbol id="icon-film" viewBox="0 0 512 512">
-            <path fill="currentColor"
-                d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm320-32a32 32 0 1 0 0 64 32 32 0 1 0 0-64zM256 320a64 64 0 1 0 0-128 64 64 0 1 0 0 128z" />
-        </symbol>
-        <symbol id="icon-search" viewBox="0 0 512 512">
-            <path fill="currentColor"
-                d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" />
-        </symbol>
-        <symbol id="icon-tv" viewBox="0 0 640 512">
-            <path fill="currentColor"
-                d="M64 64V352H576V64H64zM0 64C0 28.7 28.7 0 64 0H576c35.3 0 64 28.7 64 64V352c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zM128 448H512v48c0 8.8-7.2 16-16 16H144c-8.8 0-16-7.2-16-16V448z" />
-        </symbol>
-        <symbol id="icon-cat" viewBox="0 0 576 512">
-            <path fill="currentColor"
-                d="M320 192h17.1c22.1 38.3 63.5 64 110.9 64c11 0 21.8-1.4 32-4v228c0 17.7-14.3 32-32 32s-32-14.3-32-32V339.2L280 448h56c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-53 0-96-43-96-96V192.5c0-16.1-12-29.8-28-31.8l-7.9-1c-17.5-2.2-30-18.5-27.8-36.1s18.5-30 36.1-27.8l7.9 1c48 6 84.1 46.8 84.1 95.3v85.3c34.4-51.7 93.2-85.8 160-85.8zm160 26.5v0c-10 3.5-20.8 5.5-32 5.5c-28.4 0-54-12.4-71.6-32h0c-3.7-4.1-7-8.5-9.9-13.2C357.3 164 352 146.6 352 128V32c0-17.7 14.3-32 32-32s32 14.3 32 32V128c0 8.8 7.2 16 16 16s16-7.2 16-16V32c0-17.7 14.3-32 32-32s32 14.3 32 32v96c0 17.6-4.6 34.2-12.6 48.6l-1.1 2c-5.6 9.6-12.7 18.2-21 25.4l-1.9 1.6c-.5 .5-1.1 .9-1.7 1.4z" />
-        </symbol>
-        <symbol id="icon-bars" viewBox="0 0 448 512">
-            <path fill="currentColor"
-                d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z" />
-        </symbol>
-        <symbol id="icon-times" viewBox="0 0 384 512">
-            <path fill="currentColor"
-                d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 288 41.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 365.3 297.4 470.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 288 342.6 182.6z" />
-        </symbol>
-        <symbol id="icon-spinner" viewBox="0 0 512 512">
-            <path fill="currentColor"
-                d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z" />
-        </symbol>
-        <symbol id="icon-inbox" viewBox="0 0 512 512">
-            <path fill="currentColor"
-                d="M121 32C91.6 32 66 52 58.9 80.5L1.9 308.4C.6 313.5 0 318.7 0 323.9V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V323.9c0-5.2-.6-10.4-1.9-15.5l-57-227.9C446 52 420.4 32 391 32H121zm0 64H391c8.8 0 16.4 5.9 18.5 14.4L437.6 224H320l-32 64H224l-32-64H74.4l28.1-113.6c2.1-8.5 9.7-14.4 18.5-14.4z" />
-        </symbol>
         <symbol id="icon-gift" viewBox="0 0 512 512">
             <path fill="currentColor"
                 d="M190.5 68.8L225.3 128H224 152c-22.1 0-40-17.9-40-40s17.9-40 40-40h2.2c14.9 0 28.8 7.9 36.3 20.8zM64 88c0 14.4 3.5 28 9.6 40H32c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32H480c17.7 0 32-14.3 32-32V160c0-17.7-14.3-32-32-32H438.4c6.1-12 9.6-25.6 9.6-40c0-48.6-39.4-88-88-88h-2.2c-31.9 0-61.5 16.9-77.7 44.4L256 85.5l-24.1-41C215.7 16.9 186.1 0 154.2 0H152C103.4 0 64 39.4 64 88zm336 0c0 22.1-17.9 40-40 40H288h-1.3l34.8-59.2C329.1 55.9 342.9 48 357.8 48H360c22.1 0 40 17.9 40 40zM32 288V464c0 26.5 21.5 48 48 48H224V288H32zM288 512H432c26.5 0 48-21.5 48-48V288H288V512z" />
@@ -86,6 +66,12 @@
 </head>
 
 <body class="sidebar-chevron-right loading">
+    <!-- 首页（防失联链接页）全屏背景视频：仅在首页显示，路由切换时由 site.js 暂停 -->
+    <video class="page-bg-video" id="pageBgVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="./assets/video/bg.mp4" type="video/mp4">
+    </video>
+    <div class="page-bg-mask" aria-hidden="true"></div>
+
     <div id="app"></div>
 
     <nav class="mobile-nav">
@@ -96,13 +82,7 @@
                     </svg></span>
                 <span>首页</span>
             </a>
-            <div class="mobile-nav-item mobile-nav-search" id="mobileNavSearch">
-                <span class="mobile-nav-icon"><svg>
-                        <use href="#icon-search" />
-                    </svg></span>
-                <span>搜索</span>
-            </div>
-            <a href="#/zh-cn/dashang" class="mobile-nav-item" data-path="/zh-cn/dashang">
+            <a href="/zh-cn/dashang" class="mobile-nav-item" data-path="/zh-cn/dashang">
                 <span class="mobile-nav-icon"><svg>
                         <use href="#icon-gift" />
                     </svg></span>
@@ -110,21 +90,6 @@
             </a>
         </div>
     </nav>
-
-    <div class="mobile-search-overlay" id="mobileSearchOverlay">
-        <div class="mobile-search-container">
-            <div class="mobile-search-box">
-                <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="搜索内容...">
-                <button class="mobile-search-btn" id="mobileSearchBtn"><svg>
-                        <use href="#icon-search" />
-                    </svg></button>
-            </div>
-            <div class="mobile-search-results" id="mobileSearchResults"></div>
-        </div>
-        <div class="mobile-search-close" id="mobileSearchClose"><svg>
-                <use href="#icon-times" />
-            </svg></div>
-    </div>
 
     <!-- docsify 配置 -->
     <script>
@@ -143,17 +108,29 @@
             autoHeader: false,
 
             // 页面行为
-            auto2top: false, // 关闭：否则每次切换页面强制回顶，会覆盖搜索结果「定位到标题」的默认跳转（docsify 默认即 false）
+            auto2top: false, // 关闭：否则每次切换页面强制回顶，会覆盖正文 TOC「定位到标题」的跳转
             coverpage: false,
             onlyCover: false,
             noEmoji: true,
-            routerMode: 'hash',
+            // history 模式：URL 不带 #/，依赖 docs/404.html 与静态托管的 SPA 回退
+            routerMode: 'history',
+            basePath: '/',
             relativePath: false,
             externalLinkTarget: '_blank',
             catchPluginErrors: true,
 
             // 404 页面
             notFoundPage: '404.md',
+
+            // 搜索：轻量配置，仅用于后续帮助/教程页面的关键词检索
+            search: {
+                paths: 'auto',
+                placeholder: '搜索',
+                noData: '没有找到相关内容',
+                depth: 3,
+                namespace: 'web-20261210150000000000', // 变更 namespace 强制访客重建索引
+                insertAfter: '.app-name'
+            },
 
             // 请求与链接
             noCompileLinks: [
@@ -172,19 +149,6 @@
             // @alertbox/docsify-footer 插件
             loadFooter: '_footer.md',
 
-            // docsify 搜索插件（v5）
-            search: {
-                paths: "auto",
-                pathNamespaces: ['/zh-cn'],
-                maxAge: 86400000, // 1天自动重建索引（配合更新时 bump namespace 强制访客刷新）
-                placeholder: '请输入关键词"搜索"',
-                noData: '没有搜到就换个关键词在试试。没有就联系站长让他上资源。',
-                depth: 4,
-                namespace: 'web-20261023132300893903', // 变更 namespace 强制所有访客重建搜索索引（弃用旧的 web-v2 缓存）
-                // 将搜索框放到标题栏(.app-name)下方，而非默认的侧边栏最顶部
-                insertAfter: '.app-name',
-            },
-
             // 自定义插件
             plugins: [
                 function (hook, vm) {
@@ -193,17 +157,22 @@
 
                     // 每次页面切换后执行（包含首次加载）
                     hook.doneEach(function () {
+                        // 左侧栏默认折叠（用户手动开合后不再干预）
+                        if (typeof applySidebarDefaultCollapsed === 'function') {
+                            applySidebarDefaultCollapsed();
+                        }
+
+                        // 首页视频背景：仅在防失联链接页显示并播放，其余路由隐藏并暂停
+                        if (typeof applyHomeVideoBackground === 'function') {
+                            applyHomeVideoBackground();
+                        }
+
                         // 修复手机菜单显示问题
                         setTimeout(function () {
                             if (typeof toggleMobileNav === 'function') {
                                 toggleMobileNav();
                             }
                         }, 100);
-
-                        // 初始化Waline
-                        if (typeof initWaline === 'function') {
-                            initWaline();
-                        }
 
                         // 侧边栏分组：默认收起，点击父级链接可展开/折叠
                         // 用自定义委托处理器（捕获阶段）切换 .collapse 类，
@@ -224,7 +193,7 @@
                                         // 手风琴：展开前先收起其它父级。
                                         // 关键：必须跳过被点击项的「祖先」——否则祖先拿到 .collapse 后，
                                         // 会因 `.sidebar-nav li.collapse>ul{display:none}` 把整个子树（含刚展开的项）一起隐藏。
-                                        // 典型场景：「游戏 > 电脑游戏 > 第 N 页」三级嵌套，点开「电脑游戏」时不能收起「游戏」。
+                                        // 典型场景：三级嵌套菜单，点开子分组时不能收起其父级分组。
                                         if (willOpen) {
                                             sidebarNav.querySelectorAll('li').forEach(function (other) {
                                                 if (other === li || other.contains(li)) return;
@@ -264,29 +233,16 @@
                             });
                         }
 
-                        // 电脑游戏分页：切分页后回顶（不影响搜索结果 ?id= 定位）
-                        if (typeof resetScrollForPagedGames === 'function') {
-                            resetScrollForPagedGames();
-                        }
-
                         // 正文内 TOC：抓取当前页 h2，注入「本页目录」卡片到正文顶部
                         // ⚠️ 必须在 seekRouteAnchor 之前：它插入的卡片会改变目标上方的文档高度，
                         //    顺序颠倒会让锚点落点偏移一个 TOC 卡片的高度。
                         buildInContentToc();
 
-                        // PC 端网盘链接转二维码（点击展开）：夸克 / 迅雷 / 百度 / 阿里
-                        // ⚠️ 同样必须在 seekRouteAnchor 之前：懒转换会让「隐藏链接→按钮」
-                        //    使文档变矮，若排在定位之后会把已滚好的落点顶偏。
-                        renderNetdiskQrcodes();
-
                         // 锚点定位兜底 + 目标标题高亮：
                         // docsify 核心只在 source==='navigate' 时滚动到 ?id= 标题，
                         // 首屏加载 / history 回退 / 页面高度收缩后会「没滚到位」，且核心不做任何视觉标记。
-                        // 点击搜索结果时置 __anchorForceSeek=true → 强制定位；左侧色条高亮 2.6s 后淡出。
                         if (typeof seekRouteAnchor === 'function') {
-                            var __forceSeek = !!window.__anchorForceSeek;
-                            window.__anchorForceSeek = false;
-                            seekRouteAnchor(__forceSeek);
+                            seekRouteAnchor(false);
                         }
 
                     });
@@ -297,24 +253,17 @@
 
     <!-- 核心 JS（自托管于 ./assets/vendor/，无 CDN 依赖，避免被浏览器追踪防护拦截存储） -->
     <script src="./assets/vendor/docsify.min.js"></script>
-
-    <!-- 搜索插件（自带 dexie，复用全局 window.marked） -->
     <script src="./assets/vendor/search.min.js"></script>
 
     <!-- 插件 JS -->
     <!-- 图片缩放 -->
     <script src="./assets/vendor/zoom-image.min.js"></script>
-    <!-- tab选项卡 -->
-    <script src="./assets/vendor/docsify-tabs.min.js"></script>
     <!-- 页脚 -->
     <script src="./assets/vendor/docsify-footer.min.js"></script>
 
-    <!-- 二维码生成库（PC 端网盘链接转二维码：davidshimjs/qrcodejs，本地副本） -->
-    <script src="./assets/js/qrcode.min.js"></script>
-
     <!-- 站点自定义脚本 -->
-    <script src="./assets/js/site.js"></script>
-    <script src="./assets/js/waline.js"></script>
+    <script src="./assets/js/site.js?v=20261210b"></script>
+    <script src="./assets/js/player.js?v=20261210b"></script>
 
 </body>
 

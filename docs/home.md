@@ -1,45 +1,59 @@
-<!-- {docsify-ignore-all} -->
-> [!TIP]
-> **用户须知**  
-> 1、如果没有你想要的资源或分享的链接失效 [留言](https://www.haozy.top/guestbook) 或进 **[QQ群](https://qm.qq.com/q/G2E79nrukW)** 告知，会补资源，谢谢！  
-> 2、**只分享无水印，无广告的高清高码资源。如有发现那个文件携带，请 [留言](https://www.haozy.top/guestbook) 告知**  
-> 3、影视资源建议新手直接**在线观看**，不用下载，多平台可在线播放，电视、手机、平板、电脑、安装对应的APP即可，如下载夸克网盘，保存资源后在自己网盘双击打开即可，有的资源是可以**切换配音和字幕**的。  
-> 4、点击 **搜索框**，输入资源名称，即可搜索到相关资源，点击资源名称后会跳转到资源位置。  
+# 对酒当歌分享
 
-> [!WARNING]
-> 1、手机保存下方夸克链接，会获得**1T**的容量。(过期可使用新手机号或注销再次获取)  
-> 2、手机端打开链接保存获取**1T**：https://pan.quark.cn/s/78b837bcdd7f  
+> 永久防失联 · 请收藏本页（Ctrl + D）· 永不迷路
 
-<!-- tabs:start -->
-### **网址**
+## 🌐 站点地址
 
- **已停止更新，转换成防失联页，拿资源去**
-  https://www.haozy.top
+- [主站 · 拿资源去（最新地址）](https://www.haozy.top)
 
- **永久防失联页**（请收藏到书签）  
-    <https://docs.qq.com/aio/DY2FqUFRrWXpxaUJY>  
+  www.haozy.top
 
- **资源博客地址**（每日更新）  
-     [https://www.haozy.top](https://www.haozy.top)  
-     [https://alyp.eu.org](https://alyp.eu.org)  
-     [https://aiyyds.cn.eu.org](https://aiyyds.cn.eu.org)  
+- [永久防失联页（本站）](https://alyp.eu.org)
 
- **旧永久防失联页**（每日更新）  
-    旧：<https://link3.cc/hack>  
+  alyp.eu.org
 
-### **QQ群**
+- [永久防失联页（本站镜像）](https://aiyyds.cn.eu.org)
 
-**点击后直接添加**  
-    核心粉丝群：[1129277736](https://qm.qq.com/q/S9O2yrSCom)  
-    QQ群：[436413013](https://qm.qq.com/q/G2E79nrukW)  
-    QQ频道：[pd.qq.com/s/7conjnpx7](https://pd.qq.com/s/7conjnpx7)  
+  aiyyds.cn.eu.org
 
-### **夸克群**
-    内部群（影视资源）：https://pan.quark.cn/g/d4bc3462ba  
-    内部群（游戏资源）：https://pan.quark.cn/g/840f376205  
+- [永久防失联页（腾讯文档）](https://docs.qq.com/aio/DY2FqUFRrWXpxaUJY)
 
-<!-- tabs:end -->
+  docs.qq.com/aio/DY2FqUFRrWXpxaUJY
 
->[!IMPORTANT] 觉得我这不错，您可以打赏支持一下，您支持是我最大的动力~~~  
+- [旧防失联页](https://link3.cc/hack)
 
-<img src="/assets/img/zan.webp" alt="打赏" class="medium-zoom-image" loading="lazy" height="auto">
+  link3.cc/hack
+
+## 💬 联系我
+
+- [核心粉丝群](https://qm.qq.com/q/S9O2yrSCom)
+
+  群号 1129277736
+
+- [QQ 群](https://qm.qq.com/q/G2E79nrukW)
+
+  群号 436413013
+
+- [QQ 频道](https://pd.qq.com/s/7conjnpx7)
+
+  pd.qq.com/s/7conjnpx7
+
+## ☁️ 夸克
+
+- [手机保存获取 1T 容量](https://pan.quark.cn/s/78b837bcdd7f)
+
+  pan.quark.cn/s/78b837bcdd7f
+
+- [内部群 · 影视资源](https://pan.quark.cn/g/d4bc3462ba)
+
+  pan.quark.cn/g/d4bc3462ba
+
+- [内部群 · 游戏资源](https://pan.quark.cn/g/840f376205)
+
+  pan.quark.cn/g/840f376205
+
+## 🧧 支持
+
+- [打赏支持](/zh-cn/dashang)
+
+  您的支持是我最大的动力
