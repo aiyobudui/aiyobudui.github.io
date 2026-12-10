@@ -2,17 +2,19 @@
 
 > 永久防失联 · 请收藏本页（Ctrl + D）· 永不迷路
 
-## 🌐 站点地址
+## 🏠 主站
 
-- [主站 · 拿资源去（最新地址）](https://www.haozy.top)
+- [主站 · 每日更新](https://www.haozy.top)
 
   www.haozy.top
 
-- [永久防失联页（本站）](https://alyp.eu.org)
+- [主站 · 备用地址](https://alyp.eu.org)
 
   alyp.eu.org
 
-- [永久防失联页（本站镜像）](https://aiyyds.cn.eu.org)
+## 🔗 永久防失联页
+
+- [永久防失联页](https://aiyyds.cn.eu.org)
 
   aiyyds.cn.eu.org
 
@@ -24,15 +26,15 @@
 
   link3.cc/hack
 
-## 💬 联系我
+## 💬 交流群
 
-- [核心粉丝群](https://qm.qq.com/q/S9O2yrSCom)
-
-  群号 1129277736
-
-- [QQ 群](https://qm.qq.com/q/G2E79nrukW)
+- [QQ 交流群](https://qm.qq.com/q/G2E79nrukW)
 
   群号 436413013
+
+- [QQ 核心粉丝群](https://qm.qq.com/q/S9O2yrSCom)
+
+  群号 1129277736
 
 - [QQ 频道](https://pd.qq.com/s/7conjnpx7)
 

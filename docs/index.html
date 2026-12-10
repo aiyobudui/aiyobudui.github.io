@@ -9,6 +9,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="referrer" content="no-referrer-when-downgrade">
 
+    <!-- 首屏防闪烁：正文由 docsify 前端渲染，渲染完成前先隐藏，避免刷新时先闪出浅色中间态 -->
+    <style>
+        body.spa-booting #app,
+        body.spa-booting .app-nav,
+        body.spa-booting .mobile-nav {
+            opacity: 0;
+        }
+
+        body:not(.spa-booting) #app {
+            opacity: 1;
+            transition: opacity 0.18s ease;
+        }
+    </style>
+    <script>
+        // 兜底：2.5s 后无论如何显示内容（防止 docsify 异常时页面一直空白）
+        setTimeout(function () {
+            if (document.body) document.body.classList.remove('spa-booting');
+        }, 2500);
+    </script>
+
     <!-- history 路由：静态资源固定相对站点根解析 -->
     <base href="/">
     <script>
@@ -40,7 +60,7 @@
     </noscript>
 
     <!-- 主题样式（基于 docsify v5 官方核心主题 core.min.css 的轻量覆盖层，Vue 主题风） -->
-    <link rel="stylesheet" href="./assets/css/theme.css?v=20261210i" />
+    <link rel="stylesheet" href="./assets/css/theme.css?v=20261210l" />
 
 
     <!-- docsify 核心 JS 预加载（自托管） -->
@@ -65,7 +85,16 @@
     </svg>
 </head>
 
-<body class="sidebar-chevron-right loading">
+<body class="sidebar-chevron-right loading spa-booting">
+    <script>
+        // 首屏底色：按当前路由预判深色（首页）或浅色（内页），
+        // 避免在主题样式加载完成前闪出白底；渲染完成后由 doneEach 清除该内联色
+        (function () {
+            var p = location.pathname.replace(/\/+$/, '') || '/';
+            var isHome = (p === '/' || p === '/home' || p === '/home.md');
+            document.body.style.setProperty('background', isHome ? '#0b1220' : '#dbeafe', 'important');
+        })();
+    </script>
     <!-- 首页（防失联链接页）全屏背景视频：仅在首页显示，路由切换时由 site.js 暂停 -->
     <video class="page-bg-video" id="pageBgVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
         <source src="./assets/video/bg.mp4" type="video/mp4">
@@ -245,6 +274,11 @@
                             seekRouteAnchor(false);
                         }
 
+                        // 首屏样式（首页深色 / 内页浅色）已确定：清掉预置底色并显示内容，
+                        // 避免刷新时先看到浅色中间态再跳变
+                        document.body.style.removeProperty('background');
+                        document.body.classList.remove('spa-booting');
+
                     });
                 }
             ]
@@ -263,7 +297,7 @@
 
     <!-- 站点自定义脚本 -->
     <script src="./assets/js/site.js?v=20261210b"></script>
-    <script src="./assets/js/player.js?v=20261210b"></script>
+    <script src="./assets/js/player.js?v=20261210c"></script>
 
 </body>
 

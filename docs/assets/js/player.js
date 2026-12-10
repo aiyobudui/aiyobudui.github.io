@@ -4,6 +4,7 @@
 //   2. 用户手动暂停后记住状态，下次访问保持暂停
 //   3. 曲目列表发生变化（换了新音乐）时忽略暂停状态，自动播放
 //   4. 状态跨路由保持（docsify 单页应用，audio 不会重建）
+//   5. 浏览器只允许「静音」自动播放：先静音开播，用户首次交互后再出声
 (function () {
     var STORAGE_KEY = 'bgm-paused';
     var SIGNATURE_KEY = 'bgm-signature';
@@ -14,6 +15,7 @@
     var index = 0;
     var player = null;
     var button = null;
+    var pendingUnmute = false;
 
     var audio = new Audio();
     // 只在真正需要播放时设置 src；设置后允许提前缓冲，点击播放能更快出声
@@ -62,10 +64,42 @@
         if (!tracks.length) return;
         if (audio.paused) {
             writeFlag(STORAGE_KEY, null);
+            // 点击是用户手势，可以直接带声播放
+            audio.muted = false;
+            pendingUnmute = false;
             play();
         } else {
             audio.pause();
             writeFlag(STORAGE_KEY, '1');
+        }
+    }
+
+    /* 首次交互：把静音自动播放切换成有声 */
+    function removeGestureListeners() {
+        document.removeEventListener('pointerdown', onFirstGesture, true);
+        document.removeEventListener('touchstart', onFirstGesture, true);
+        document.removeEventListener('keydown', onFirstGesture, true);
+    }
+
+    function onFirstGesture(e) {
+        if (!pendingUnmute) return;
+        pendingUnmute = false;
+        removeGestureListeners();
+
+        // 点在播放按钮上：交给按钮的 click 处理，避免「刚出声又被暂停」
+        if (button && button.contains(e.target)) {
+            audio.muted = false;
+            return;
+        }
+
+        audio.muted = false;
+        if (audio.paused) {
+            // 静音自动播放也被拦截了：此时已有用户手势，直接带声从头播
+            if (audio.currentTime > 0) audio.currentTime = 0;
+            play();
+        } else {
+            // 正在静音播放：从头开始，让用户听到完整开头
+            try { audio.currentTime = 0; } catch (err) { /* 忽略 */ }
         }
     }
 
@@ -129,8 +163,14 @@
 
                 var pausedByUser = readFlag(STORAGE_KEY) === '1';
                 if (!pausedByUser) {
+                    // 浏览器只允许静音自动播放：先静音开播，首次交互后出声
+                    audio.muted = true;
+                    pendingUnmute = true;
                     loadTrack(0);
                     play();
+                    document.addEventListener('pointerdown', onFirstGesture, true);
+                    document.addEventListener('touchstart', onFirstGesture, true);
+                    document.addEventListener('keydown', onFirstGesture, true);
                 }
             })
             .catch(function () { /* 列表缺失或网络异常时静默 */ });
